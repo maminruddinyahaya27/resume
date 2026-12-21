@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --bg: #f7f4ee;
@@ -94,10 +95,14 @@
   }
   .nav-links a:hover { color: var(--ink); background: var(--raised); }
   .nav-links a.active { color: var(--ink); }
-  .nav-links a.active::after {
+  .nav-links a::after {
     content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px;
     height: 2px; background: var(--accent); border-radius: 1px;
+    opacity: 0; transform: scaleX(0); transform-origin: left;
+    transition: transform .18s var(--ease), opacity .18s var(--ease);
   }
+  .nav-links a:hover::after { transform: scaleX(1); opacity: .45; }
+  .nav-links a.active::after { transform: scaleX(1); opacity: 1; }
   .icon-btn {
     width: 36px; height: 36px; flex: none;
     display: grid; place-items: center;
@@ -189,7 +194,15 @@
 
   /* Sections */
   .section { padding: 88px 0; border-top: 1px solid var(--line); }
-  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 32px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .section-head::after {
+    content: ""; flex: 1 1 auto; height: 1px; background: var(--line);
+    transform-origin: left;
+  }
+  html.js .section-head::after { transform: scaleX(0); transition: transform .8s var(--ease) .08s; }
+  html.js .section-head.in::after { transform: scaleX(1); }
+  html.js [data-reveal].in { animation: reveal .5s var(--ease) backwards; animation-delay: var(--d, 0ms); }
+  @keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
   .section-idx { font-family: var(--mono); font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
   .section-label { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .01em; }
   h2 {
@@ -228,6 +241,11 @@
     display: grid; grid-template-columns: 36px 1fr 1.35fr; gap: 24px;
     padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline;
   }
+  .work-row, .ledger-row { transition: background-color .16s var(--ease); }
+  .work-idx, .ledger-label { transition: color .16s var(--ease); }
+  .work-row:hover .work-idx, .ledger-row:hover .ledger-label { color: var(--accent); }
+  .work-row:hover .work-name { color: var(--accent); }
+  .work-name, .ledger-text { transition: color .16s var(--ease); }
   .work-idx { font-family: var(--mono); font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
   .work-name { font-size: 16px; font-weight: 500; }
   .work-desc { font-size: 14px; color: var(--ink-2); }
@@ -294,7 +312,7 @@
     grid-column: span 6; display: flex; flex-direction: column; gap: 8px;
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     padding: 24px; min-height: 188px;
-    transition: border-color .16s var(--ease), background-color .2s var(--ease);
+    transition: border-color .16s var(--ease), background-color .2s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease);
   }
   .project-card.wide { grid-column: span 7; }
   .project-card.narrow { grid-column: span 5; }
@@ -302,7 +320,8 @@
   .project-card.full .work-name { min-width: 150px; }
   .project-card.full .project-desc { flex: 1 1 320px; }
   .project-card.full .project-foot { margin-top: 0; padding-top: 0; flex: 0 0 auto; }
-  .project-card:hover { border-color: var(--accent-line); }
+  .project-card:hover { border-color: var(--accent-line); transform: translateY(-2px); box-shadow: var(--shadow); }
+  html.js .project-card[data-reveal]:hover { transform: translateY(-2px); }
   .project-desc { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
   .project-foot {
     margin-top: auto; padding-top: 16px;
@@ -385,7 +404,7 @@
     }
     .nav-links.open { display: flex; }
     .nav-links a { padding: 12px; border-radius: 8px; }
-    .nav-links a.active::after { display: none; }
+    .nav-links a::after { display: none; }
     .nav-links a.active { background: var(--raised); }
     .ledger-row { grid-template-columns: 1fr; gap: 4px; }
     .work-row { grid-template-columns: 28px 1fr; gap: 12px; }
@@ -405,9 +424,13 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+    html.js .section-head::after { transform: scaleX(1) !important; }
   }
   @media print {
     .nav, .theme-btn, .menu-btn { display: none !important; }
+    html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+    html.js .section-head::after { display: none; }
     body { background: #fff; color: #111; font-size: 12px; }
     .wrap { max-width: none; padding: 0; }
     .hero { min-height: auto; padding: 0 0 16px; }
@@ -465,7 +488,7 @@
           <span class="record-since">2017 — present</span>
         </div>
         <div class="record-figure">
-          <span class="figure-num">9</span>
+          <span class="figure-num" data-count-to="9">9</span>
           <span class="figure-label">years at one company, on one backend team</span>
         </div>
         <dl>
@@ -492,17 +515,17 @@
 
   <section class="section" id="about">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-idx">01</span>
         <span class="section-label">About</span>
       </div>
       <div class="about-grid">
         <div>
-          <h2>Nine years on the server side</h2>
-          <p class="body-text">Senior backend developer with nine years of experience designing and optimising high-performance web applications in Python (Django) and PHP. I architect scalable backend systems, financial transaction platforms and enterprise eCommerce solutions.</p>
-          <p class="body-text">Strong background in database optimisation, Linux server management, automation and production troubleshooting. I care about clean architecture, performance tuning and systems that stay reliable long after launch.</p>
+          <h2 data-reveal>Nine years on the server side</h2>
+          <p class="body-text" data-reveal style="--d:60ms">Senior backend developer with nine years of experience designing and optimising high-performance web applications in Python (Django) and PHP. I architect scalable backend systems, financial transaction platforms and enterprise eCommerce solutions.</p>
+          <p class="body-text" data-reveal style="--d:120ms">Strong background in database optimisation, Linux server management, automation and production troubleshooting. I care about clean architecture, performance tuning and systems that stay reliable long after launch.</p>
         </div>
-        <dl class="glance" aria-label="At a glance">
+        <dl class="glance" aria-label="At a glance" data-reveal style="--d:120ms">
           <div class="glance-row">
             <dt>Based</dt>
             <dd>Melaka, Malaysia</dd>
@@ -526,13 +549,13 @@
 
   <section class="section" id="skills">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-idx">02</span>
         <span class="section-label">Skills</span>
       </div>
-      <h2>What I work with</h2>
+      <h2 data-reveal>What I work with</h2>
       <div class="skill-groups" style="margin-top: 32px;">
-        <div>
+        <div data-reveal>
           <p class="group-label">Backend &amp; data</p>
           <ul class="skill-list">
             <li>Python / Django</li>
@@ -543,7 +566,7 @@
             <li>System scalability &amp; reliability</li>
           </ul>
         </div>
-        <div>
+        <div data-reveal style="--d:60ms">
           <p class="group-label">Server &amp; delivery</p>
           <ul class="skill-list">
             <li>Ubuntu Linux administration</li>
@@ -554,7 +577,7 @@
             <li>Git version control</li>
           </ul>
         </div>
-        <div>
+        <div data-reveal style="--d:120ms">
           <p class="group-label">Frontend &amp; scripting</p>
           <ul class="skill-list">
             <li>PHP</li>
@@ -570,45 +593,45 @@
 
   <section class="section" id="projects">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-idx">03</span>
         <span class="section-label">Projects</span>
       </div>
-      <h2>Selected work</h2>
+      <h2 data-reveal>Selected work</h2>
       <div class="work-list" style="margin-top: 32px;">
-        <div class="work-row">
+        <div class="work-row" data-reveal>
           <span class="work-idx">01</span>
           <span class="work-name">eCommerce</span>
           <span class="work-desc">High-traffic retail platform, backend and payment integration</span>
         </div>
-        <div class="work-row">
+        <div class="work-row" data-reveal style="--d:40ms">
           <span class="work-idx">02</span>
           <span class="work-name">Pallet Tracking (MSG)</span>
           <span class="work-desc">Logistics tracking system</span>
         </div>
-        <div class="work-row">
+        <div class="work-row" data-reveal style="--d:80ms">
           <span class="work-idx">03</span>
           <span class="work-name">Honda</span>
           <span class="work-desc">Automotive enterprise system</span>
         </div>
-        <div class="work-row">
+        <div class="work-row" data-reveal style="--d:120ms">
           <span class="work-idx">04</span>
           <span class="work-name">eInvoice Portal</span>
           <span class="work-desc">Financial document processing</span>
         </div>
-        <div class="work-row">
+        <div class="work-row" data-reveal style="--d:160ms">
           <span class="work-idx">05</span>
           <span class="work-name">Employee Portal</span>
           <span class="work-desc">HR and workforce management</span>
         </div>
       </div>
 
-      <div class="sub-head">
+      <div class="sub-head" data-reveal>
         <h2>Personal projects</h2>
         <span class="sub-note">Built outside work · live demos</span>
       </div>
 
-      <article class="featured">
+      <article class="featured" data-reveal>
         <div>
           <h3>Q-Quote</h3>
           <p>Quotation and invoice portal for small teams: clients, line items, tax and discount, PDF export, and a one-click quotation-to-invoice conversion.</p>
@@ -632,14 +655,14 @@
               <div class="doc-sum-row"><span>Subtotal</span><span class="amt">RM 12,180.00</span></div>
               <div class="doc-sum-row"><span>Tax 6%</span><span class="amt">RM 730.80</span></div>
             </div>
-            <div class="doc-total"><span>Total</span><span class="amt">RM 12,910.80</span></div>
+            <div class="doc-total"><span>Total</span><span class="amt" data-count="12910.80">RM 12,910.80</span></div>
           </div>
           <p class="doc-caption">Document preview · sample data</p>
         </div>
       </article>
 
       <div class="project-grid">
-        <article class="project-card wide">
+        <article class="project-card wide" data-reveal>
           <h3 class="work-name">Warong</h3>
           <p class="project-desc">Restaurant menu and price portal for menu items, stations and prices.</p>
           <div class="project-foot">
@@ -650,7 +673,7 @@
           </div>
         </article>
 
-        <article class="project-card narrow">
+        <article class="project-card narrow" data-reveal style="--d:60ms">
           <h3 class="work-name">ZerAuto</h3>
           <p class="project-desc">Redesign mockups for a used and recon car marketplace.</p>
           <div class="project-foot">
@@ -661,7 +684,7 @@
           </div>
         </article>
 
-        <article class="project-card full">
+        <article class="project-card full" data-reveal style="--d:120ms">
           <h3 class="work-name">Zer Plastic</h3>
           <p class="project-desc">Website redesign mockups for a plastics manufacturer.</p>
           <div class="project-foot">
@@ -677,45 +700,45 @@
 
   <section class="section" id="experience">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-idx">04</span>
         <span class="section-label">Experience</span>
       </div>
-      <div class="exp-head">
+      <div class="exp-head" data-reveal>
         <h2>Panda Software House Sdn. Bhd.</h2>
         <span class="exp-date">Jan 2017 — Present</span>
       </div>
-      <p class="exp-role">Senior Software Developer</p>
+      <p class="exp-role" data-reveal style="--d:60ms">Senior Software Developer</p>
       <div class="ledger">
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Backend</span>
           <span class="ledger-text">Architected and built Django backend services for enterprise applications</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Documents</span>
           <span class="ledger-text">Designed REST APIs for financial document processing and third-party integrations</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Performance</span>
           <span class="ledger-text">Optimised complex MySQL queries and improved large-report generation performance</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Automation</span>
           <span class="ledger-text">Implemented cron-based background processing for financial synchronisation workflows</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Retail</span>
           <span class="ledger-text">Led backend development for high-traffic eCommerce platforms for major retail clients</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Payments</span>
           <span class="ledger-text">Integrated secure online payment gateways and ensured transaction integrity</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Servers</span>
           <span class="ledger-text">Managed Linux production environments with Nginx, Gunicorn, SSL and server tuning</span>
         </div>
-        <div class="ledger-row">
+        <div class="ledger-row" data-reveal>
           <span class="ledger-label">Support</span>
           <span class="ledger-text">Troubleshot production bottlenecks including database timeouts, memory spikes and concurrency issues</span>
         </div>
@@ -725,11 +748,11 @@
 
   <section class="section" id="education">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-idx">05</span>
         <span class="section-label">Education</span>
       </div>
-      <div class="edu-row">
+      <div class="edu-row" data-reveal>
         <div>
           <h2>Diploma in Multimedia</h2>
           <p class="edu-school">Kolej Poly-Tech Mara</p>
@@ -741,16 +764,16 @@
 
   <section class="section" id="contact">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-idx">06</span>
         <span class="section-label">Contact</span>
       </div>
       <div class="contact-grid">
         <div>
-          <h2>Get in touch</h2>
-          <p class="contact-note">Open to backend roles, contract work and new projects.</p>
+          <h2 data-reveal>Get in touch</h2>
+          <p class="contact-note" data-reveal style="--d:60ms">Open to backend roles, contract work and new projects.</p>
         </div>
-        <dl class="contact-list">
+        <dl class="contact-list" data-reveal style="--d:60ms">
           <div class="contact-row">
             <dt>Email</dt>
             <dd><a href="mailto:muhamadaminruddin@gmail.com">muhamadaminruddin@gmail.com</a></dd>
@@ -822,16 +845,80 @@
 
     var links = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
     var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-    if ('IntersectionObserver' in window && sections.length) {
-      var visible = {};
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
-        links.forEach(function (a, i) {
-          var id = sections[i] && sections[i].id;
-          a.classList.toggle('active', !!visible[id]);
+    var navTicking = false;
+    function updateActiveNav() {
+      navTicking = false;
+      var current = null;
+      var line = window.innerHeight * 0.4;
+      links.forEach(function (a, i) {
+        var s = sections[i];
+        if (s && s.getBoundingClientRect().top <= line) current = a;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = links[links.length - 1];
+      }
+      links.forEach(function (a) { a.classList.toggle('active', a === current); });
+    }
+    window.addEventListener('scroll', function () {
+      if (!navTicking) { navTicking = true; requestAnimationFrame(updateActiveNav); }
+    }, { passive: true });
+    window.addEventListener('resize', updateActiveNav);
+    updateActiveNav();
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (reduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObs.unobserve(entry.target);
+          }
         });
-      }, { rootMargin: '-30% 0px -55% 0px' });
-      sections.forEach(function (s) { if (s) obs.observe(s); });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { revealObs.observe(el); });
+    }
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function countUp(el, target, duration, format) {
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        el.textContent = format(target * easeOut(p));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var figure = document.querySelector('.figure-num[data-count-to]');
+    if (figure && !reduced) {
+      countUp(figure, parseInt(figure.getAttribute('data-count-to'), 10), 800, function (v) {
+        return String(Math.round(v));
+      });
+    }
+
+    var total = document.querySelector('[data-count]');
+    if (total && !reduced) {
+      var totalVal = parseFloat(total.getAttribute('data-count'));
+      var rm = function (v) {
+        return 'RM ' + v.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+      if ('IntersectionObserver' in window) {
+        var totalObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              countUp(total, totalVal, 900, rm);
+              totalObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        totalObs.observe(total);
+      } else {
+        countUp(total, totalVal, 900, rm);
+      }
     }
   })();
 </script>
