@@ -250,92 +250,6 @@
   .work-name { font-size: 16px; font-weight: 500; }
   .work-desc { font-size: 14px; color: var(--ink-2); }
 
-  .sub-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    gap: 24px; margin: 56px 0 24px;
-  }
-  .sub-head h2 { font-size: clamp(24px, 2.6vw, 30px); margin: 0; }
-  .sub-note { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-
-  .featured {
-    display: grid; grid-template-columns: 1fr .92fr; gap: 40px; align-items: center;
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow);
-    transition: background-color .2s var(--ease), border-color .2s var(--ease);
-  }
-  .featured h3 {
-    font-family: var(--serif); font-weight: 500; font-size: 28px;
-    letter-spacing: -.015em; line-height: 1.15; margin-bottom: 8px;
-  }
-  .featured p { font-size: 15px; line-height: 1.65; color: var(--ink-2); margin-bottom: 16px; max-width: 44ch; }
-  .stack { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 20px; }
-  .text-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 14px; font-weight: 500; color: var(--ink);
-    padding-bottom: 2px; border-bottom: 1px solid var(--line-strong);
-    transition: color .16s var(--ease), border-color .16s var(--ease);
-  }
-  .text-link:hover { color: var(--accent); border-color: var(--accent); }
-  .text-link svg { width: 14px; height: 14px; }
-
-  .doc {
-    background: var(--accent-soft); border: 1px solid var(--accent-line);
-    border-radius: 12px; padding: 20px; font-size: 12.5px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, .04);
-  }
-  .record, .glance, .featured { border-color: var(--line); }
-  .record .record-title { color: var(--ink-3); }
-  .doc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
-  .doc-kind { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
-  .doc-no { font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .doc-client { font-size: 12px; color: var(--ink-2); margin-bottom: 14px; }
-  .doc-lines { border-top: 1px solid var(--accent-line); }
-  .doc-line {
-    display: flex; justify-content: space-between; gap: 16px;
-    padding: 9px 0; border-bottom: 1px solid var(--line);
-  }
-  .doc-line .amt, .doc-total .amt { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .doc-line .amt { color: var(--ink-2); }
-  .doc-sum { display: grid; gap: 4px; padding: 12px 0 0; margin-left: auto; width: min(220px, 100%); }
-  .doc-sum-row { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--ink-2); }
-  .doc-sum-row .amt { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .doc-total {
-    display: flex; justify-content: space-between; gap: 16px;
-    padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--accent-line);
-    font-size: 13px; font-weight: 500; color: var(--ink);
-  }
-  .doc-total .amt { color: var(--accent); }
-  .doc-caption { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 10px; }
-
-  .project-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
-  .project-card {
-    grid-column: span 6; display: flex; flex-direction: column; gap: 8px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 24px; min-height: 188px;
-    transition: border-color .16s var(--ease), background-color .2s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease);
-  }
-  .project-card.wide { grid-column: span 7; }
-  .project-card.narrow { grid-column: span 5; }
-  .project-card.full { grid-column: span 12; min-height: 0; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 32px; }
-  .project-card.full .work-name { min-width: 150px; }
-  .project-card.full .project-desc { flex: 1 1 320px; }
-  .project-card.full .project-foot { margin-top: 0; padding-top: 0; flex: 0 0 auto; }
-  .project-card:hover { border-color: var(--accent-line); transform: translateY(-2px); box-shadow: var(--shadow); }
-  html.js .project-card[data-reveal]:hover { transform: translateY(-2px); }
-  .project-desc { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
-  .project-foot {
-    margin-top: auto; padding-top: 16px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  }
-  .project-stack { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
-  .project-link {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 13px; font-weight: 500; color: var(--ink);
-    transition: color .16s var(--ease);
-  }
-  .project-link:hover { color: var(--accent); }
-  .project-link svg { width: 13px; height: 13px; }
-
   /* Experience */
   .exp-head {
     display: flex; justify-content: space-between; align-items: baseline;
@@ -387,7 +301,6 @@
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
     .skill-groups { grid-template-columns: 1fr; gap: 32px; }
-    .featured { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
   }
   @media (max-width: 860px) {
     .wrap { padding: 0 20px; }
@@ -409,17 +322,12 @@
     .ledger-row { grid-template-columns: 1fr; gap: 4px; }
     .work-row { grid-template-columns: 28px 1fr; gap: 12px; }
     .work-desc { grid-column: 2; }
-    .project-card, .project-card.wide, .project-card.narrow, .project-card.full { grid-column: span 12; }
-    .project-card.full { flex-direction: column; align-items: stretch; }
-    .project-card.full .project-foot { margin-top: auto; padding-top: 16px; }
     .record { padding: 20px; }
     .record-row { grid-template-columns: 76px 1fr; }
-    .sub-head { flex-direction: column; gap: 6px; margin-top: 48px; }
   }
   @media (max-width: 420px) {
     .lede { font-size: 17px; }
     .actions .btn { flex: 1 1 auto; justify-content: center; }
-    .doc { padding: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -435,9 +343,7 @@
     .wrap { max-width: none; padding: 0; }
     .hero { min-height: auto; padding: 0 0 16px; }
     .section { padding: 18px 0; border-top: 1px solid #ddd; break-inside: avoid; }
-    .record, .featured, .project-card, .glance { box-shadow: none; background: #fff; border-color: #ddd; }
-    .doc { display: none; }
-    .featured { grid-template-columns: 1fr; }
+    .record, .glance { box-shadow: none; background: #fff; border-color: #ddd; }
     a { color: #111; }
   }
 </style>
@@ -624,76 +530,6 @@
           <span class="work-name">Employee Portal</span>
           <span class="work-desc">HR and workforce management</span>
         </div>
-      </div>
-
-      <div class="sub-head" data-reveal>
-        <h2>Personal projects</h2>
-        <span class="sub-note">Built outside work · live demos</span>
-      </div>
-
-      <article class="featured" data-reveal>
-        <div>
-          <h3>Q-Quote</h3>
-          <p>Quotation and invoice portal for small teams: clients, line items, tax and discount, PDF export, and a one-click quotation-to-invoice conversion.</p>
-          <p class="stack">Next.js 16 · MongoDB · Tailwind · pdf-lib</p>
-          <a class="text-link" href="https://quick-qoute.vercel.app" target="_blank" rel="noopener">Live site
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-        <div>
-          <div class="doc" aria-label="Q-Quote document preview">
-            <div class="doc-top">
-              <span class="doc-kind">Quotation</span>
-              <span class="doc-no">QUO-20261221-00042</span>
-            </div>
-            <p class="doc-client">For Kedai Maju Sdn. Bhd.</p>
-            <div class="doc-lines">
-              <div class="doc-line"><span>Website redesign</span><span class="amt">RM 12,000.00</span></div>
-              <div class="doc-line"><span>Monthly hosting</span><span class="amt">RM 180.00</span></div>
-            </div>
-            <div class="doc-sum">
-              <div class="doc-sum-row"><span>Subtotal</span><span class="amt">RM 12,180.00</span></div>
-              <div class="doc-sum-row"><span>Tax 6%</span><span class="amt">RM 730.80</span></div>
-            </div>
-            <div class="doc-total"><span>Total</span><span class="amt" data-count="12910.80">RM 12,910.80</span></div>
-          </div>
-          <p class="doc-caption">Document preview · sample data</p>
-        </div>
-      </article>
-
-      <div class="project-grid">
-        <article class="project-card wide" data-reveal>
-          <h3 class="work-name">Warong</h3>
-          <p class="project-desc">Restaurant menu and price portal for menu items, stations and prices.</p>
-          <div class="project-foot">
-            <span class="project-stack">Dart</span>
-            <a class="project-link" href="https://warong-ordering-system.vercel.app" target="_blank" rel="noopener">Live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card narrow" data-reveal style="--d:60ms">
-          <h3 class="work-name">ZerAuto</h3>
-          <p class="project-desc">Redesign mockups for a used and recon car marketplace.</p>
-          <div class="project-foot">
-            <span class="project-stack">HTML · CSS</span>
-            <a class="project-link" href="https://zerauto.vercel.app" target="_blank" rel="noopener">Live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card full" data-reveal style="--d:120ms">
-          <h3 class="work-name">Zer Plastic</h3>
-          <p class="project-desc">Website redesign mockups for a plastics manufacturer.</p>
-          <div class="project-foot">
-            <span class="project-stack">HTML · CSS</span>
-            <a class="project-link" href="https://zer-plastic.vercel.app" target="_blank" rel="noopener">Live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -898,27 +734,6 @@
       countUp(figure, parseInt(figure.getAttribute('data-count-to'), 10), 800, function (v) {
         return String(Math.round(v));
       });
-    }
-
-    var total = document.querySelector('[data-count]');
-    if (total && !reduced) {
-      var totalVal = parseFloat(total.getAttribute('data-count'));
-      var rm = function (v) {
-        return 'RM ' + v.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      };
-      if ('IntersectionObserver' in window) {
-        var totalObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              countUp(total, totalVal, 900, rm);
-              totalObs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.5 });
-        totalObs.observe(total);
-      } else {
-        countUp(total, totalVal, 900, rm);
-      }
     }
   })();
 </script>
