@@ -175,15 +175,24 @@
   }
   .record-title { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .01em; }
   .record-since { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .record-figure {
-    display: flex; align-items: baseline; gap: 16px;
+  .record-id {
+    display: flex; align-items: center; gap: 18px;
     padding: 20px 0; border-bottom: 1px solid var(--line);
   }
+  .portrait {
+    display: block; flex: none; width: 88px; height: 110px;
+    object-fit: cover; object-position: center 18%;
+    border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--raised);
+  }
+  .record-figure {
+    display: flex; align-items: baseline; gap: 12px; flex: 1; min-width: 0;
+  }
   .figure-num {
-    font-family: var(--serif); font-weight: 500; font-size: 64px; line-height: .95;
+    font-family: var(--serif); font-weight: 500; font-size: 60px; line-height: .95;
     letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums;
   }
-  .figure-label { font-size: 14px; line-height: 1.35; color: var(--ink-2); max-width: 13rem; }
+  .figure-label { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
   .record-row {
     display: grid; grid-template-columns: 84px 1fr; gap: 16px;
     padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline;
@@ -324,6 +333,9 @@
     .work-desc { grid-column: 2; }
     .record { padding: 20px; }
     .record-row { grid-template-columns: 76px 1fr; }
+    .portrait { width: 76px; height: 95px; }
+    .record-figure { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .figure-num { font-size: 52px; }
   }
   @media (max-width: 420px) {
     .lede { font-size: 17px; }
@@ -393,9 +405,12 @@
           <span class="record-title">Service record</span>
           <span class="record-since">2017 — present</span>
         </div>
-        <div class="record-figure">
-          <span class="figure-num" data-count-to="9">9</span>
-          <span class="figure-label">years at one company, on one backend team</span>
+        <div class="record-id">
+          <img class="portrait" src="assets/portrait.jpg" width="440" height="550" alt="Muhamad Aminruddin">
+          <div class="record-figure">
+            <span class="figure-num" data-count-to="9">9</span>
+            <span class="figure-label">years at one company, on one backend team</span>
+          </div>
         </div>
         <dl>
           <div class="record-row">
