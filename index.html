@@ -198,20 +198,28 @@
   .disc {
     position: absolute; inset: 8px; border-radius: 50%;
     background: var(--accent); border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 40px;
+    box-shadow: var(--shadow); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; pointer-events: none;
   }
-  .disc-label { font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); opacity: .7; }
-  .figure-num {
-    font-family: var(--cond); font-weight: 800; font-size: 128px; line-height: .9;
-    color: var(--accent-ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
-    margin-top: 4px;
+  .portrait-disc {
+    width: 100%; height: 100%; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: auto; cursor: grab; touch-action: none;
+    user-select: none; -webkit-user-select: none; outline-offset: 4px;
+    will-change: transform;
   }
-  .disc-unit { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
-  .disc-rule { width: 48px; height: 2px; background: var(--accent-ink); opacity: .4; margin: 18px 0 16px; }
-  .disc-role { font-size: 15px; color: var(--accent-ink); opacity: .8; }
-  .disc-date { font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); opacity: .65; margin-top: 4px; }
+  .portrait-disc:active { cursor: grabbing; }
+  .portrait-disc img {
+    display: block; height: 94%; width: auto; max-width: 100%;
+    pointer-events: none; user-select: none; -webkit-user-drag: none;
+  }
+  .spin-hint {
+    position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%);
+    font-family: var(--cond); font-weight: 600; font-size: 13px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3);
+    white-space: nowrap; pointer-events: none;
+  }
 
   /* Sections */
   .section { padding: 96px 0; border-top: 1px solid var(--line); position: relative; }
@@ -328,13 +336,11 @@
 
   @media (max-width: 1080px) {
     .hero { min-height: auto; padding: 48px 0 64px; }
-    .hero-visual { position: relative; right: auto; top: auto; transform: none; width: min(360px, 76vw); margin: 56px auto 0; }
+    .hero-visual { position: relative; right: auto; top: auto; transform: none; width: min(360px, 76vw); margin: 56px auto 64px; }
     .ring-1 { inset: -34px; }
     .ring-2 { inset: -88px; }
     .ring-3 { inset: -150px; }
-    .disc { padding: 28px; }
-    .figure-num { font-size: 92px; }
-    .disc-unit { font-size: 18px; }
+    .disc { padding: 14px; }
     .about-cols, .contact-cols { grid-template-columns: 1fr; gap: 36px; }
     .skill-groups { grid-template-columns: 1fr; gap: 32px; }
   }
@@ -366,9 +372,8 @@
     .hero-role { display: none; }
     .eyebrow { font-size: 13px; letter-spacing: .08em; }
     .hero-sub { font-size: 17px; }
-    .figure-num { font-size: 78px; }
-    .disc { padding: 22px; }
-    .disc-role { font-size: 14px; }
+    .disc { padding: 12px; }
+    .spin-hint { bottom: -38px; }
     .fact, .contact-row { grid-template-columns: 84px 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -390,7 +395,6 @@
     .section-title em { color: #111; background: none; padding: 0; }
     .btn-primary, .text-link { color: #111; background: none; border: 0; padding: 0; height: auto; }
     a { color: #111; }
-    .disc { background: #fff; }
     .fact, .work-row, .ledger-row, .contact-row, .edu-row { border-color: #ddd; }
   }
 </style>
@@ -448,18 +452,16 @@
         </a>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <span class="ring ring-3"></span>
-        <span class="ring ring-2"></span>
-        <span class="ring ring-1"></span>
+      <div class="hero-visual">
+        <span class="ring ring-3" aria-hidden="true"></span>
+        <span class="ring ring-2" aria-hidden="true"></span>
+        <span class="ring ring-1" aria-hidden="true"></span>
         <div class="disc">
-          <span class="disc-label">Service record</span>
-          <span class="figure-num" data-count-to="9">9</span>
-          <span class="disc-unit">Years at Panda</span>
-          <span class="disc-rule"></span>
-          <span class="disc-role">Senior Software Developer</span>
-          <span class="disc-date">2017 — Present</span>
+          <div class="portrait-disc" id="portraitDisc" tabindex="0" role="button" aria-label="Profile photo of Muhamad Aminruddin. Drag, click or press Enter to spin.">
+            <img src="assets/portrait.webp" width="750" height="900" alt="Muhamad Aminruddin" draggable="false">
+          </div>
         </div>
+        <span class="spin-hint" aria-hidden="true">Drag to spin</span>
       </div>
     </div>
   </section>
@@ -768,20 +770,85 @@
     }
 
     function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-    function countUp(el, target, duration, format) {
-      var start = null;
-      function step(ts) {
-        if (start === null) start = ts;
-        var p = Math.min((ts - start) / duration, 1);
-        el.textContent = format(target * easeOut(p));
-        if (p < 1) requestAnimationFrame(step);
+    var portrait = document.getElementById('portraitDisc');
+    if (portrait) {
+      var angle = 0, dragging = false, moved = 0, velocity = 0;
+      var lastAngle = 0, lastTime = 0, raf = null;
+      function applyAngle() { portrait.style.transform = 'rotate(' + angle + 'deg)'; }
+      function center() {
+        var r = portrait.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       }
-      requestAnimationFrame(step);
-    }
-    var figure = document.querySelector('.figure-num[data-count-to]');
-    if (figure && !reduced) {
-      countUp(figure, parseInt(figure.getAttribute('data-count-to'), 10), 800, function (v) {
-        return String(Math.round(v));
+      function pointerAngle(e) {
+        var c = center();
+        return Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI;
+      }
+      function stopRaf() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      function spinOnce() {
+        stopRaf();
+        var start = angle;
+        if (reduced) { angle += 360; applyAngle(); return; }
+        var t0 = null, dur = 650;
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1);
+          angle = start + 360 * easeOut(p);
+          applyAngle();
+          if (p < 1) { raf = requestAnimationFrame(step); } else { raf = null; }
+        }
+        raf = requestAnimationFrame(step);
+      }
+      portrait.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        stopRaf();
+        dragging = true; moved = 0; velocity = 0;
+        lastAngle = pointerAngle(e);
+        lastTime = performance.now();
+        try { portrait.setPointerCapture(e.pointerId); } catch (err) {}
+        portrait.focus({ preventScroll: true });
+        e.preventDefault();
+      });
+      portrait.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var a = pointerAngle(e);
+        var d = a - lastAngle;
+        if (d > 180) d -= 360; else if (d < -180) d += 360;
+        var now = performance.now();
+        var dt = Math.max(now - lastTime, 1);
+        angle += d;
+        moved += Math.abs(d);
+        velocity = d / dt * 16.7;
+        lastAngle = a;
+        lastTime = now;
+        applyAngle();
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        try { portrait.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (moved < 2) { spinOnce(); return; }
+        if (Math.abs(velocity) < 0.4) return;
+        var last = performance.now();
+        function glide(ts) {
+          var dt = Math.min(Math.max(ts - last, 1), 50);
+          last = ts;
+          velocity *= Math.pow(0.94, dt / 16.7);
+          angle += velocity * dt / 16.7;
+          applyAngle();
+          if (Math.abs(velocity) > 0.05) { raf = requestAnimationFrame(glide); } else { raf = null; }
+        }
+        raf = requestAnimationFrame(glide);
+      }
+      portrait.addEventListener('pointerup', endDrag);
+      portrait.addEventListener('pointercancel', endDrag);
+      portrait.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); spinOnce();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault(); stopRaf(); angle += 15; applyAngle();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault(); stopRaf(); angle -= 15; applyAngle();
+        }
       });
     }
   })();
