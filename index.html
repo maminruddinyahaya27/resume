@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,27 +12,6 @@
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
-    --bg: #E0DDD2;
-    --bg-glow: #D8DEEC;
-    --panel: #D8DEEC;
-    --panel-2: #c9d4e6;
-    --ink: #17222f;
-    --ink-2: #3c4a58;
-    --ink-3: #4f5c69;
-    --line: rgba(23, 34, 47, .14);
-    --line-strong: rgba(23, 34, 47, .28);
-    --accent: #B3EBF2;
-    --accent-hover: #9be3ec;
-    --accent-ink: #17222f;
-    --outline: rgba(23, 34, 47, .55);
-    --ring: rgba(23, 34, 47, .14);
-    --shadow: 0 24px 60px rgba(23, 34, 47, .14);
-    --cond: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
-    --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --ease: cubic-bezier(.22, 1, .36, 1);
-    --max: 1280px;
-  }
-  [data-theme="dark"] {
     --bg: #06152b;
     --bg-glow: #0c2547;
     --panel: #0b213d;
@@ -48,6 +27,10 @@
     --outline: rgba(244, 248, 252, .8);
     --ring: rgba(255, 255, 255, .13);
     --shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    --cond: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+    --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --max: 1280px;
   }
 
   * { box-sizing: border-box; }
@@ -115,8 +98,6 @@
   .icon-btn:active { transform: scale(.96); }
   .icon-btn svg { width: 17px; height: 17px; }
   .menu-btn { display: none; }
-  [data-theme="dark"] .icon-sun { display: none; }
-  [data-theme="light"] .icon-moon { display: none; }
 
   /* Hero */
   .hero { position: relative; overflow: hidden; min-height: calc(100svh - 72px); display: flex; align-items: center; padding: 56px 0; }
@@ -236,11 +217,8 @@
     padding-bottom: 20px; margin-bottom: 32px; border-bottom: 1px solid var(--line);
   }
   .section-title em {
-    font-style: normal; color: var(--ink);
-    background: linear-gradient(transparent 58%, var(--accent) 58%);
-    padding: 0 .06em;
+    font-style: normal; color: var(--accent);
   }
-  [data-theme="dark"] .section-title em { color: var(--accent); background: none; padding: 0; }
   h3 { font-family: var(--cond); font-weight: 600; }
 
   html.js [data-reveal].in { animation: reveal .5s var(--ease) backwards; animation-delay: var(--d, 0ms); }
@@ -382,7 +360,7 @@
     html.js [data-reveal].in { animation: none; }
   }
   @media print {
-    .nav, .theme-btn, .menu-btn, .hero-visual, .scroll-cue { display: none !important; }
+    .nav, .menu-btn, .hero-visual, .scroll-cue { display: none !important; }
     body { background: #fff; color: #111; font-size: 12px; }
     .wrap { max-width: none; padding: 0; }
     .hero { min-height: auto; padding: 0 0 16px; }
@@ -413,10 +391,6 @@
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -694,24 +668,6 @@
 
 <script>
   (function () {
-    var root = document.documentElement;
-    var themeBtn = document.getElementById('themeBtn');
-    var saved = null;
-    try { saved = localStorage.getItem('ma-theme'); } catch (e) {}
-    if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
-
-    function syncTheme() {
-      var dark = root.dataset.theme === 'dark';
-      themeBtn.setAttribute('aria-pressed', String(dark));
-      themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    syncTheme();
-    themeBtn.addEventListener('click', function () {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-theme', root.dataset.theme); } catch (e) {}
-      syncTheme();
-    });
-
     var menuBtn = document.getElementById('menuBtn');
     var navLinks = document.getElementById('navLinks');
     function closeMenu() {
