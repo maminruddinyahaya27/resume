@@ -163,21 +163,6 @@
   .btn-ghost:hover { background: var(--raised); }
   .hero-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
 
-  /* Hero visual */
-  .hero-visual { position: relative; }
-  .portrait {
-    display: block; width: 100%; height: 430px;
-    object-fit: cover; object-position: center 18%;
-    border-radius: 18px; border: 1px solid var(--line-strong);
-    background: var(--raised); box-shadow: var(--shadow);
-  }
-  .hero-visual .record {
-    position: relative; margin: -40px 14px 0;
-    padding: 16px 18px 6px; border-radius: 14px;
-    box-shadow: 0 2px 4px rgba(31, 27, 22, .05), 0 14px 36px rgba(31, 27, 22, .12);
-  }
-  [data-theme="dark"] .hero-visual .record { box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 14px 36px rgba(0, 0, 0, .35); }
-
   /* Record card */
   .record {
     background: var(--card); border: 1px solid var(--line);
@@ -186,24 +171,24 @@
   }
   .record-head {
     display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    padding-bottom: 16px; border-bottom: 1px solid var(--line);
   }
   .record-title { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .01em; }
   .record-since { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
   .record-figure {
-    display: flex; align-items: baseline; gap: 12px;
-    padding: 14px 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
   }
   .figure-num {
-    font-family: var(--serif); font-weight: 500; font-size: 46px; line-height: .95;
+    font-family: var(--serif); font-weight: 500; font-size: 64px; line-height: .95;
     letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums;
   }
-  .figure-label { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+  .figure-label { font-size: 14px; line-height: 1.35; color: var(--ink-2); max-width: 13rem; }
   .record-row {
-    display: grid; grid-template-columns: 72px 1fr; gap: 14px;
-    padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline;
+    display: grid; grid-template-columns: 84px 1fr; gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline;
   }
-  .record-row:last-child { border-bottom: 0; }
+  .record-row:last-child { border-bottom: 0; padding-bottom: 2px; }
   .record-row dt { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); letter-spacing: .01em; }
   .record-row dd { font-size: 14px; color: var(--ink); }
 
@@ -312,9 +297,8 @@
   }
 
   @media (max-width: 920px) {
-    .hero { padding: 40px 0 48px; }
+    .hero { min-height: auto; padding: 40px 0 56px; }
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .portrait { height: 460px; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
     .skill-groups { grid-template-columns: 1fr; gap: 32px; }
   }
@@ -339,10 +323,7 @@
     .work-row { grid-template-columns: 28px 1fr; gap: 12px; }
     .work-desc { grid-column: 2; }
     .record { padding: 20px; }
-    .hero-visual .record { margin: -32px 10px 0; padding: 14px 16px 4px; }
-    .portrait { height: 400px; }
-    .record-row { grid-template-columns: 64px 1fr; gap: 12px; }
-    .figure-num { font-size: 42px; }
+    .record-row { grid-template-columns: 76px 1fr; }
   }
   @media (max-width: 420px) {
     .lede { font-size: 17px; }
@@ -407,32 +388,33 @@
         <p class="hero-meta">Panda Software House Sdn. Bhd. · Jan 2017 – present</p>
       </div>
 
-      <aside class="hero-visual" aria-label="Portrait and service record">
-        <img class="portrait" src="assets/portrait.jpg" width="440" height="550" alt="Muhamad Aminruddin">
-        <div class="record">
-          <div class="record-head">
-            <span class="record-title">Service record</span>
-            <span class="record-since">2017 — present</span>
-          </div>
-          <div class="record-figure">
-            <span class="figure-num" data-count-to="9">9</span>
-            <span class="figure-label">years at Panda Software House, on one backend team</span>
-          </div>
-          <dl>
-            <div class="record-row">
-              <dt>Role</dt>
-              <dd>Senior Software Developer</dd>
-            </div>
-            <div class="record-row">
-              <dt>Stack</dt>
-              <dd>Python · Django · PHP · MySQL</dd>
-            </div>
-            <div class="record-row">
-              <dt>Server</dt>
-              <dd>Ubuntu Linux · Nginx · Gunicorn</dd>
-            </div>
-          </dl>
+      <aside class="record" aria-label="Service record">
+        <div class="record-head">
+          <span class="record-title">Service record</span>
+          <span class="record-since">2017 — present</span>
         </div>
+        <div class="record-figure">
+          <span class="figure-num" data-count-to="9">9</span>
+          <span class="figure-label">years at one company, on one backend team</span>
+        </div>
+        <dl>
+          <div class="record-row">
+            <dt>Role</dt>
+            <dd>Senior Software Developer</dd>
+          </div>
+          <div class="record-row">
+            <dt>Employer</dt>
+            <dd>Panda Software House Sdn. Bhd.</dd>
+          </div>
+          <div class="record-row">
+            <dt>Stack</dt>
+            <dd>Python · Django · PHP · MySQL</dd>
+          </div>
+          <div class="record-row">
+            <dt>Server</dt>
+            <dd>Ubuntu Linux · Nginx · Gunicorn</dd>
+          </div>
+        </dl>
       </aside>
     </div>
   </section>
