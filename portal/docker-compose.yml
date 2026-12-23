@@ -1,0 +1,64 @@
+name: resume-portal
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    hostname: resume-mq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-resume}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-resume}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      RUN_MIGRATIONS: "1"
+    ports:
+      - "8001:8001"
+    volumes:
+      - portal_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/api/health/', timeout=5).status == 200 else 1)"
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      RUN_MIGRATIONS: "0"
+    volumes:
+      - portal_data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    command: ["python", "manage.py", "consume_contact"]
+
+volumes:
+  rabbitmq_data:
+  portal_data:
