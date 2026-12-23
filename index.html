@@ -299,35 +299,6 @@
     text-decoration: underline; text-decoration-color: var(--accent);
     text-decoration-thickness: 3px; text-underline-offset: 4px;
   }
-  .contact-lead { display: grid; gap: 28px; }
-  .enquiry-form { display: grid; gap: 16px; }
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .field { display: grid; gap: 6px; min-width: 0; }
-  .field label {
-    font-family: var(--cond); font-weight: 600; font-size: 13.5px;
-    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
-  }
-  .field .optional { font-size: 11.5px; letter-spacing: .1em; opacity: .75; margin-left: 4px; }
-  .field input, .field textarea {
-    width: 100%; background: var(--panel); color: var(--ink);
-    border: 1px solid var(--line-strong); border-radius: 3px;
-    padding: 11px 12px; font-family: var(--sans); font-size: 15.5px; line-height: 1.45;
-    transition: border-color .16s var(--ease), background-color .16s var(--ease), box-shadow .16s var(--ease);
-  }
-  .field textarea { resize: vertical; min-height: 112px; }
-  .field input:hover, .field textarea:hover { border-color: rgba(255, 255, 255, .38); }
-  .field input:focus, .field textarea:focus {
-    outline: none; border-color: var(--accent); background: var(--panel-2);
-    box-shadow: 0 0 0 3px rgba(58, 167, 227, .16);
-  }
-  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 2px; }
-  button.btn-primary { border: 0; cursor: pointer; }
-  button.btn-primary:disabled { opacity: .6; cursor: progress; }
-  .form-status { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
-  .form-status:empty { display: none; }
-  .form-status.ok { color: var(--accent); }
-  .form-status.err { color: #f3a1a1; }
 
   footer { border-top: 1px solid var(--line); padding: 26px 0 44px; }
   .foot-inner {
@@ -382,7 +353,6 @@
     .disc { padding: 12px; }
     .spin-hint { bottom: -38px; }
     .fact, .contact-row { grid-template-columns: 84px 1fr; }
-    .field-row { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -517,6 +487,7 @@
               <ul class="skill-list">
                 <li>Python / Django</li>
                 <li>REST API design &amp; integration</li>
+                <li>RabbitMQ message broker</li>
                 <li>MySQL design &amp; query optimisation</li>
                 <li>High-volume transaction systems</li>
                 <li>Payment gateway integration</li>
@@ -662,39 +633,7 @@
         <div>
           <h2 class="section-title" data-reveal>Get in <em>touch</em></h2>
           <div class="contact-cols">
-            <div class="contact-lead" data-reveal>
-              <p class="contact-note">Open to backend roles, contract work and new projects.</p>
-              <form class="enquiry-form" id="enquiryForm" novalidate>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="cf-name">Name</label>
-                    <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120">
-                  </div>
-                  <div class="field">
-                    <label for="cf-email">Email</label>
-                    <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254">
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="cf-subject">Subject <span class="optional">optional</span></label>
-                  <input id="cf-subject" name="subject" type="text" maxlength="160">
-                </div>
-                <div class="field">
-                  <label for="cf-message">Message</label>
-                  <textarea id="cf-message" name="message" rows="4" required minlength="10" maxlength="4000"></textarea>
-                </div>
-                <div class="hp-field" aria-hidden="true">
-                  <label for="cf-website">Website</label>
-                  <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-                </div>
-                <div class="form-foot">
-                  <button class="btn-primary" type="submit" id="cf-submit">Send message
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                  </button>
-                  <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                </div>
-              </form>
-            </div>
+            <p class="contact-note" data-reveal>Open to backend roles, contract work and new projects.</p>
             <dl class="contact-list" data-reveal style="--d:60ms">
               <div class="contact-row">
                 <dt>Email</dt>
@@ -867,83 +806,6 @@
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault(); stopRaf(); angle -= 15; applyAngle();
         }
-      });
-    }
-
-    // Contact form: queue the message through the RabbitMQ-backed portal API.
-    // Without a reachable backend it falls back to a pre-filled email draft.
-    var form = document.getElementById('enquiryForm');
-    if (form) {
-      var statusEl = document.getElementById('formStatus');
-      var submitBtn = document.getElementById('cf-submit');
-      var CONTACT_EMAIL = 'muhamadaminruddin@gmail.com';
-      var submitLabel = submitBtn.innerHTML;
-
-      function setStatus(text, kind) {
-        statusEl.textContent = text;
-        statusEl.className = 'form-status' + (kind ? ' ' + kind : '');
-      }
-      function apiBase() {
-        if (window.RESUME_PORTAL_API) return String(window.RESUME_PORTAL_API).replace(/\/+$/, '');
-        var host = location.hostname;
-        if (host === 'localhost' || host === '127.0.0.1') {
-          return location.protocol + '//' + host + ':8001';
-        }
-        return '';
-      }
-      function fallbackEmail(data) {
-        var subject = data.subject || ('Project enquiry from ' + data.name);
-        var body = data.message + '\n\n— ' + data.name + ' (' + data.email + ')';
-        window.location.href = 'mailto:' + CONTACT_EMAIL +
-          '?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(body);
-      }
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
-        var fields = form.elements;
-        var data = {
-          name: fields.name.value.trim(),
-          email: fields.email.value.trim(),
-          subject: fields.subject.value.trim(),
-          message: fields.message.value.trim(),
-          website: fields.website.value
-        };
-        var base = apiBase();
-        if (!base) {
-          setStatus('Opening your email app…', '');
-          fallbackEmail(data);
-          return;
-        }
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending…';
-        setStatus('Sending…', '');
-        fetch(base + '/api/contact/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        }).then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (body) {
-            return { res: res, body: body };
-          });
-        }).then(function (r) {
-          if (r.res.status === 202) {
-            form.reset();
-            setStatus(r.body.message || 'Thanks — your message is queued. I will reply by email.', 'ok');
-          } else if (r.res.status === 400 && r.body.fields) {
-            setStatus('Please check: ' + r.body.fields.join(' · '), 'err');
-          } else if (r.res.status === 429) {
-            setStatus('Too many messages from this device — try again later or email me directly.', 'err');
-          } else {
-            throw new Error(r.body.message || ('HTTP ' + r.res.status));
-          }
-        }).catch(function () {
-          setStatus('Portal unreachable — opening your email app instead.', '');
-          fallbackEmail(data);
-        }).then(function () {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = submitLabel;
-        });
       });
     }
   })();
